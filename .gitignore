@@ -1,0 +1,2 @@
+docs/perf/*
+!docs/perf/pacing.md
