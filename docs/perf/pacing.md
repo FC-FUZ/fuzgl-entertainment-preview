@@ -143,6 +143,24 @@ whose cache was already warm, which excludes every first-time visitor.
 Verified in-browser at 1440x900 and 390x844: renders correctly mid-scroll (frame 71/120
 desktop, 65/120 mobile), zero console messages.
 
+### Verified on the live deployment
+
+Measured against https://fc-fuz.github.io/fuzgl-entertainment-preview/site/ after
+deploy — real TLS, real CDN, Fast 4G + 4x CPU, 12s scroll, cold:
+
+| Scenario | avgFps | p95 | stalls | distinct painted | longest hold |
+|---|---|---|---|---|---|
+| Live cold desktop | 98.8 | 34.7ms | 4 | 97 / 120 | 455ms |
+| Live cold mobile | 99.7 | 34.7ms | 2 | 120 / 120 | 130ms |
+
+Desktop is modestly worse live than on localhost (97/120 vs 119/120, 455ms vs 151ms) —
+TLS handshakes and CDN round-trips land on top of the emulated 4G budget. Still far
+inside the thresholds, and a world away from 13/240 at 5311ms.
+
+Note: GitHub Pages serves frames with `Cache-Control: max-age=600`. Ten minutes is short
+for immutable content — a return visitor past that window revalidates all 120 frames.
+Not fixable from this repo; it would need a CDN in front with a longer TTL.
+
 ## Reproducing
 
 ```bash
