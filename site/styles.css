@@ -38,41 +38,22 @@ html, body {
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 p { margin: 0; }
 
-/* ---------- Wordmark (CSS recreation of the boxed FŪZ mark) ---------- */
+/* ---------- Wordmark (FŪZ entertainment logo image) ---------- */
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
   text-decoration: none;
   color: inherit;
 }
-.wordmark-box {
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  padding: 0.3em 0.45em;
-  border: 2.5px solid currentColor;
-  border-radius: 0.45em;
-  color: var(--on-dark);
+.wordmark picture { display: block; line-height: 0; }
+.wordmark-logo { display: block; height: 2.9rem; width: auto; }
+.wordmark-logo.wordmark-footer { height: 3.4rem; }
+@media (max-width: 640px) {
+  .site-nav .wordmark-logo { height: 1.7rem; }
+  .wordmark-logo.wordmark-footer { height: 2.9rem; }
 }
-.wordmark-u { font-weight: 800; }
-.wordmark-text { display: flex; flex-direction: column; line-height: 1.15; }
-.wordmark-name {
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: var(--lavender);
-  letter-spacing: 0.01em;
-}
-.wordmark-tag {
-  font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-  color: var(--on-dark-dim);
-}
+@media (max-width: 360px) { .site-nav .wordmark-logo { height: 1.4rem; } }
 
 /* ---------- Nav ---------- */
 
@@ -510,5 +491,4 @@ main h2 {
   .manifest-row { grid-template-columns: 2.4rem 1fr; }
   .row-note { grid-column: 2; padding-top: 0.2rem; }
   .schedule-list > li { grid-template-columns: 1fr; gap: 0.4rem; }
-  .wordmark-tag { display: none; }
 }
