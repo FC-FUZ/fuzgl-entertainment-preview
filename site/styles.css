@@ -53,6 +53,7 @@ p { margin: 0; }
   .site-nav .wordmark-logo { height: 1.7rem; }
   .wordmark-logo.wordmark-footer { height: 2.9rem; }
 }
+@media (max-width: 360px) { .site-nav .wordmark-logo { height: 1.4rem; } }
 
 /* ---------- Nav ---------- */
 
