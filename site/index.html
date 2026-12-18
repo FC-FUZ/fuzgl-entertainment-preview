@@ -297,6 +297,15 @@
 
     <script type="module" src="./parallax-splash.js"></script>
     <script type="module">
+      import { installPacedAnchorScroll } from "./lib/paced-anchor-scroll.js";
+
+      // In-page links clicked from the splash play the sequence at a
+      // watchable pace before landing on their section.
+      installPacedAnchorScroll({
+        splash: document.querySelector(".splash-sequence"),
+        links: document.querySelectorAll('a[href^="#"]:not([href="#top"])'),
+      });
+
       // Single authored reveal: only the manifest ledger rows rise as they
       // enter — one moment, not an entrance on every section.
       const els = document.querySelectorAll(".manifest-row");
