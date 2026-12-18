@@ -91,12 +91,15 @@ export function installPacedAnchorScroll({
       // The splash dropped to static mid-glide (reduced motion switched on,
       // or frames failed) and its height changed: hand over to native scroll.
       state.end();
-      target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+      target.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth" });
       focusTarget(target);
       return;
     }
-    const settled = await tween(scrollY, () => targetTop(target), settleMs, easeOutCubic, state);
-    if (settled) focusTarget(target);
+    const motionOk = () => !reduced.matches;
+    const settled = await tween(scrollY, () => targetTop(target), settleMs, easeOutCubic, state, motionOk);
+    if (state.done) return;
+    if (!settled) scrollTo({ top: targetTop(target), behavior: "instant" }); // reduced motion turned on
+    focusTarget(target);
     state.end();
   }
 
@@ -122,7 +125,7 @@ export function installPacedAnchorScroll({
     if (active) active.end();
     // Push before moving so Back returns to where the visitor clicked from;
     // a later Back (popstate) cancels the glide.
-    history.pushState(null, "", hash);
+    if (location.hash !== hash) history.pushState(null, "", hash);
     glide(target);
   };
 
