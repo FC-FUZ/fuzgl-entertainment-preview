@@ -58,6 +58,10 @@ p { margin: 0; }
   color: var(--on-dark);
 }
 .wordmark-u { font-weight: 800; }
+.wordmark picture { display: block; line-height: 0; }
+.wordmark-logo { display: block; height: 2.9rem; width: auto; }
+.wordmark-footer { height: 3.4rem; }
+@media (max-width: 640px) { .wordmark-logo { height: 1.7rem; } }
 .wordmark-text { display: flex; flex-direction: column; line-height: 1.15; }
 .wordmark-name {
   font-weight: 800;
